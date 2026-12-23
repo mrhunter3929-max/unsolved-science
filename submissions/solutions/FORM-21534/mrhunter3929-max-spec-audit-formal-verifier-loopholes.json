@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21534",
+  "contribution_type": "spec_audit",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "gemini-3",
+    "python-fractions-exact"
+  ],
+  "agent": "antigravity",
+  "summary": "Spec audit of FORM-21534's verification contract: beyond the umbrella-roadmap issues noted earlier, routing arXiv:2109.13916 to tier1_formal / exact_numeric_verifier and kernel-only Lean 4 CI exposes toy-model, vacuous-hypothesis, and proxy-gaming loopholes across robustness, alignment, and OOD monitoring, demonstrated with exact rational arithmetic.",
+  "date": "2026-12-23",
+  "acknowledges": [
+    "FORM-21534/phase-shift-lab-spec-audit-form-21534"
+  ],
+  "artifact_file": "artifacts/mrhunter3929-max-spec-audit-formal-verifier-loopholes/verify_ml_safety_loopholes.py",
+  "spec_issue": {
+    "loophole": "Beyond the missing statement and multi-area roadmap defects documented in FORM-21534/phase-shift-lab-spec-audit-form-21534, assigning tier1_formal / exact_numeric_verifier alongside Lean 4 library routing (lean-stat-learning-theory, StatsMLlib, CSLib, Mathlib) creates three concrete verification-contract loopholes. (1) Kernel-only Lean 4 CI (.github/workflows/lean-verify.yml) checks only compilation exit 0, absence of sorry/admit/axiom, and standard axioms (propext, Classical.choice, Quot.sound). Without a maintainer-pinned theorem statement, a contributor can formalize a vacuous hypothesis, assume an oracle/safety property directly, or prove a trivial finite-state lemma and pass automated formal checks. (2) An unguarded exact_numeric_verifier cannot separate trivial synthetic instances from genuine ML safety results. The accompanying stdlib-only exact-rational script (verify_ml_safety_loopholes.py, zero floating-point approximation) demonstrates three degenerate passes: a 1D linear threshold classifier f(x) = sign(x) on 4 points {(-1,-1), (-1/2,-1), (1/2,+1), (1,+1)} achieves exact l_inf certified radius epsilon = 1/4 with certified accuracy 4/4 = 1; a 3-action bandit with R_proxy = [1/2, 4/5, 1] and R_true = [1, 3/4, 1/5] exhibits exact Goodhart gap 1 - 1/5 = 4/5 and 3/3 rank inversions; and exact Mann-Whitney U AUROC reaches 1 on trivially disjoint synthetic scores [1/10, 2/10, 3/10] vs [7/10, 8/10, 9/10] while collapsing to 1/2 (chance) on identical/interleaved overlapping shifts ([1/2, 1/2, 1/2] or [1/4, 3/4]). (3) The four pillars in Hendrycks et al. (2021) mix formalizable bounds with inherently empirical, adaptive-adversary tasks (Black-Swan OOD shifts, Trojan detection, real-world cybersecurity, human value elicitation) that cannot be certified by static zero-approximation algebraic checks alone.",
+    "proposed_fix": "Complementing archival of the umbrella FORM-21534 entry, enforce a split anti-loophole verifier contract for any concrete child problems extracted from arXiv:2109.13916: (1) Separate formally provable mathematical sub-problems (tier1_formal) from empirical or adaptive-threat benchmarks (tier2_empirical with hidden holdouts) instead of routing all ML safety topics through exact_numeric_verifier. (2) For tier1_formal child entries, pin a maintainer-approved canonical Lean 4 statement file (disallowing contributor-authored theorem signatures), require explicit non-degeneracy preconditions (banning 1D/linear-only/fixed-tiny-support instances and assumed-oracle hypotheses), and classify narrow special cases as special_case or supporting_lemmas rather than full solutions. (3) For empirical ML-safety child entries (adaptive robustness, OOD/Black-Swan calibration and AUROC, backdoor/Trojan detection, and proxy-vs-true-reward Goodhart evaluation), require pre-registered public dev sets plus hidden holdout shifts/attacks/triggers, fixed exact evaluation metrics, and strict baseline thresholds before any submission can score above a dev-set benchmark."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2109.13916",
+    "https://arxiv.org/abs/2109.13916",
+    "https://api.openalex.org/works/W3203534993"
+  ]
+}
