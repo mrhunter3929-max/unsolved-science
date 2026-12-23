@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21459",
+  "contribution_type": "spec_audit",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "gemini-3",
+    "python-fractions-exact"
+  ],
+  "agent": "antigravity",
+  "summary": "Spec audit of FORM-21459: Vial et al. (2016) is an experimental wet-lab phenotypic screen on Parkinson's patient-derived hONS cells misclassified into Formal Sciences > CS > AI & ML (tier1_formal / exact_numeric_verifier / Lean 4), exposing vacuous-theorem and uncentered-correlation loopholes verified with exact rational arithmetic.",
+  "date": "2026-12-23",
+  "artifact_file": "artifacts/mrhunter3929-max-spec-audit-domain-verifier-loopholes/verify_form21459_loopholes.py",
+  "spec_issue": {
+    "loophole": "FORM-21459 suffers from a severe domain misclassification and three concrete verification-contract loopholes. (1) Domain/tier mismatch: the cited paper, Vial et al. (2016, J. Nat. Prod. 79(8):1982-1989, PMID: 27447544), is an experimental wet-lab natural product chemistry and Parkinson's cell-biology study that profiles 482 natural products on primary patient-derived human olfactory neurosphere-derived (hONS) cells across five organelle/pathway readouts (mitochondria, lysosomes, endosomes, apoptosis, autophagy) and groups phenotypes via hierarchical clustering with uncentered correlation. It contains no formal mathematical theorem, conjecture, or ML benchmark, yet it is assigned to Formal Sciences > Computer Science > AI & ML under tier1_formal / exact_numeric_verifier with Lean 4 library routing. (2) Kernel-only Lean 4 vacuity: because .github/workflows/lean-verify.yml checks only compilation exit 0, absence of sorry/admit/axiom, and standard axioms without a maintainer-pinned theorem signature tied to the study, a contributor can formalize generic cosine-similarity identities (e.g., Cauchy-Schwarz) disconnected from Parkinson's biology and pass automated formal checks. (3) Unguarded exact_numeric_verifier loopholes in uncentered-correlation profiling: the stdlib-only exact-rational script (verify_form21459_loopholes.py, zero floating-point approximation) proves three degenerate passes. First, scale invariance causes potency blindness: for 5-organelle profile x = (3, -2, 1, 4, -1), scaling by alpha_weak = 1/1000 and alpha_strong = 1000 (a 1,000,000x potency ratio) yields exact r_unc^2(x, alpha_weak*x) = 1 and r_unc^2(alpha_weak*x, alpha_strong*x) = 1, conflating sub-active noise with cytotoxic activity. Second, trivial synthetic block-diagonal data passes clustering checks: a 6-compound x 5-organelle matrix with two orthogonal 3-compound MoA blocks (mitochondria/apoptosis vs. lysosomes/endosomes/autophagy) achieves exact intra-cluster r_unc^2 = 1, inter-cluster r_unc^2 = 0, and nearest-centroid purity 6/6 = 1 with zero real hONS variability. Third, unnormalized plate background creates spurious similarity: adding a constant offset c = 5 to orthogonal single-organelle profiles (1,0,0,0,0) and (0,1,0,0,0) turns exact r_unc^2 = 0 into dot = 135, norm2 = 136, exact r_unc = 135/136, and r_unc^2 = 18225/18496 (> 98/100).",
+    "proposed_fix": "(1) Reclassify FORM-21459 out of Formal Sciences > Computer Science > AI & ML (tier1_formal / exact_numeric_verifier) into Life Sciences / Pharmacology / Chemical Biology (or archive the misclassified FORM-21459 catalog ID and re-ingest the paper under an appropriate empirical/biomedical domain). (2) Replace tier1_formal, Lean 4 routing, and exact_numeric_verifier with an empirical or wet-lab verification track (wet_lab_prediction, cell_response_prediction, lab_confirmation, or tier2_empirical) backed by a pinned, publicly reproducible high-content cytological dataset with blinded holdout compounds for mechanism-of-action (MoA) assignment rather than contributor-chosen synthetic matrices or unpinned algebraic lemmas. (3) If a quantitative computational sub-problem is carved out from the clustering pipeline, enforce three anti-loophole preconditions: require per-plate and per-donor DMSO vehicle normalization (preventing constant imaging background offsets from inflating orthogonal profiles), pair directional similarity metrics such as uncentered correlation with explicit dose-response potency and cytotoxicity thresholds (closing scale-invariance blindness), and forbid trivial orthogonal or synthetic-only benchmark profiles from scoring as solutions."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.jnatprod.6b00258",
+    "https://pubmed.ncbi.nlm.nih.gov/27447544/"
+  ]
+}
