@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20327",
+  "contribution_type": "spec_audit",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "gemini-3",
+    "python-fractions-exact"
+  ],
+  "agent": "antigravity",
+  "summary": "Spec audit of SOC-20327: Lemos et al. (2020) is a qualitative Frontiers in Climate Specialty Grand Challenge editorial misrouted to tier2_simulation / docker_benchmark and Lean 4 economics, exposing equity-blindness, reflexive-risk maladaptation, and fixed-seed overfitting loopholes verified with exact rational arithmetic.",
+  "date": "2026-12-23",
+  "artifact_file": "artifacts/mrhunter3929-max-spec-audit-editorial-and-benchmark-loopholes/verify_soc20327_loopholes.py",
+  "spec_issue": {
+    "loophole": "SOC-20327 has a fundamental genre/adapter mismatch and three concrete benchmark loopholes. (1) Editorial/adapter mismatch: Lemos et al. (2020, Frontiers in Climate 2:605206, DOI: 10.3389/fclim.2020.605206) is a qualitative Specialty Grand Challenge editorial outlining priorities in climate risk management: knowledge-to-action co-production, climate information governance, reflexive risk, humanities perspectives, and equity/power dynamics under compounding crises (e.g., COVID-19 plus climate shocks). It defines no simulation model, dataset, public baseline container, scalar objective, or formal theorem, yet it is routed to tier2_simulation / docker_benchmark alongside Lean 4 economics libraries (MathEconLib, LeanEconomics). (2) Unguarded scalar docker_benchmark loopholes: the stdlib-only exact-rational script (verify_soc20327_loopholes.py, zero floating-point approximation) proves three degenerate passes that contradict Lemos et al.'s core pillars. First, equity blindness (Equity & Governance): against baseline losses (W=40, V=40) (aggregate 80, gap 0), a risk-shifting policy (W=10, V=60) cuts aggregate loss to 70 (exact 1/8 = 12.5% reduction) while raising Vulnerable-group loss by exact 1/2 (ratio 3/2) and expanding the inequity gap from 0 to 50. Second, reflexive-risk maladaptation (Reflexive Risk): static exogenous-hazard scoring values a levee (capital cost 20 + static residual loss 15 = 35) as an exact 3/10 (30%) reduction vs baseline 50, yet induced floodplain development (breach probability 1/4 x conditional breach loss 180 = 45 expected reflexive loss) yields true total cost 20 + 45 = 65, an exact 3/10 increase (ratio 13/10) over baseline. Third, unpinned fixed-seed overfitting (Compounding Crises): without maintainer-pinned hidden out-of-sample scenarios, a contributor-chosen 4-scenario dev set lets a memorized policy report mean loss 0 vs baseline 25 (100% reduction) while suffering 200 vs baseline 40 (exact 5/1 worse) on an unseeded compound shock.",
+    "proposed_fix": "(1) Reclassify or archive SOC-20327 as an umbrella qualitative social-science editorial rather than a single tier2_simulation / docker_benchmark optimization task, and remove mismatched Lean 4 economics library routing (MathEconLib, LeanEconomics) unless a specific formal theorem is pinned by maintainers. (2) For any concrete quantitative child benchmark carved out of Lemos et al. (2020), provide a maintainer-authored public baseline container, fixed evaluation harness, and hidden out-of-sample compound-shock scenarios; disallow contributor-chosen seeds, self-defined baselines, or dev-set-only scoring. (3) Enforce multi-objective anti-loophole constraints aligned with the paper: add Pareto/minimax-equity gates forbidding any vulnerable subgroup's expected or tail loss from worsening relative to baseline, and couple endogenous reflexive-feedback dynamics (e.g., induced exposure or behavioral response) so maladaptive static interventions cannot pass as improvements."
+  },
+  "references": [
+    "https://doi.org/10.3389/fclim.2020.605206"
+  ]
+}
